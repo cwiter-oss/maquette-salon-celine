@@ -164,13 +164,13 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem 1rem;
+  gap: .5rem;
   padding: .9rem 0;
 }
 
 .logo {
   font-family: var(--police-titre);
-  font-size: 1.45rem;
+  font-size: 1.2rem; /* plus petit sur téléphone pour tenir à côté du bouton */
   color: var(--encre);
   text-decoration: none;
 }
@@ -199,6 +199,42 @@ button:focus-visible {
 .menu a:hover {
   color: var(--accent);
   text-decoration: underline;
+}
+
+/* Sur téléphone : ligne 1 = logo + bouton Réserver, ligne 2 = menu.
+   Les icônes réseaux de l'en-tête sont masquées (elles restent dans « Nous trouver »). */
+.entete__nav {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.reseaux.reseaux--entete {
+  display: none;
+}
+
+/* Bouton « Réserver » de l'en-tête, avec icône calendrier */
+.bouton-entete {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .5rem .9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: auto; /* pousse le bouton et les icônes vers la droite */
+}
+
+.bouton-entete:hover {
+  box-shadow: var(--ombre);
+}
+
+.bouton-entete svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
 }
 
 /* ---------- 4. Icônes réseaux sociaux ---------- */
@@ -417,9 +453,96 @@ button:focus-visible {
   margin: 0 0 .4rem;
 }
 
+/* Pictogramme rond en haut de chaque carte */
+.carte__icone {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--fond-teinte);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.carte__icone svg {
+  width: 3.4rem;
+  height: 3.4rem;
+  fill: currentColor;
+  margin-top: .5rem; /* le buste touche le bas du rond */
+}
+
+/* Lien « Réserver » en bas de chaque carte */
+.carte__lien {
+  display: inline-block;
+  margin-top: .6rem;
+  padding: .3rem 0;
+  font-weight: 600;
+}
+
+.carte__lien::after {
+  content: " →";
+}
+
 .prix {
   font-weight: 600;
   color: var(--accent);
+}
+
+/* Sur téléphone : pictogramme à gauche, texte à droite (cartes moins hautes) */
+.carte {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-items: start;
+}
+
+.carte__icone {
+  grid-row: span 3;
+}
+
+/* Avis clients */
+.avis__note {
+  font-size: 1.1rem;
+}
+
+.avis-liste {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.avis {
+  margin: 0;
+  background: var(--fond);
+  border-radius: var(--arrondi);
+  padding: 1.4rem;
+  box-shadow: var(--ombre);
+  display: flex;
+  flex-direction: column;
+}
+
+.avis__etoiles {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: .15em;
+  font-size: 1.1rem;
+}
+
+.avis blockquote {
+  margin: .5rem 0 1rem;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: 1.1rem;
+  flex-grow: 1; /* aligne les dates en bas de chaque carte */
+}
+
+.avis blockquote p {
+  margin: 0;
+}
+
+.avis figcaption {
+  font-size: .9rem;
 }
 
 /* Équipe */
@@ -583,6 +706,14 @@ address {
 
 /* ---------- 9. Tablette (à partir de 640 px) ---------- */
 @media (min-width: 640px) {
+  .carte {
+    display: block; /* sur grand écran : pictogramme au-dessus du texte */
+  }
+
+  .avis-liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .cartes,
   .galerie {
     grid-template-columns: repeat(2, 1fr);
@@ -603,6 +734,24 @@ address {
 
 /* ---------- 10. Ordinateur (à partir de 960 px) ---------- */
 @media (min-width: 960px) {
+  /* Sur ordinateur : tout l'en-tête sur une seule ligne */
+  .entete__ligne {
+    gap: 1rem;
+  }
+
+  .entete__nav {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .reseaux.reseaux--entete {
+    display: flex;
+  }
+
+  .logo {
+    font-size: 1.45rem;
+  }
+
   .heros {
     padding: 4rem 0 5rem;
   }
@@ -613,10 +762,11 @@ address {
   }
 
   .cartes {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .galerie {
+  .galerie,
+  .avis-liste {
     grid-template-columns: repeat(3, 1fr);
   }
 }

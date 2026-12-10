@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="rose">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titre et description : ce que Google affiche dans ses résultats -->
+  <title>Les Coiffures de Céline – Salon de coiffure à Lannion</title>
+  <meta name="description" content="Salon de coiffure mixte à Lannion, 11 quai d'Aiguillon : coupe femme, homme et enfant, mèches, couleur. Prenez rendez-vous en ligne ou au 02 96 37 20 19.">
+  <!-- MAQUETTE : empêche Google d'indexer cette version de test. À RETIRER à la mise en ligne. -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Données structurées : fiche d'identité du salon lue par Google.
+       Les horaires (openingHours) seront ajoutés quand le salon les aura validés. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Les Coiffures de Céline",
+    "telephone": "+33296372019",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "11 quai d'Aiguillon",
+      "postalCode": "22300",
+      "addressLocality": "Lannion",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Lien caché qui apparaît au clavier : permet de sauter le menu (accessibilité) -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE : nom du salon + menu ===== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="index.html">Les Coiffures <span>de Céline</span></a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#equipe">L'équipe</a></li>
+          <li><a href="#infos">Horaires &amp; accès</a></li>
+        </ul>
+      </nav>
+      <ul class="reseaux">
+            <!-- Icônes cliquables : aria-label donne le nom du lien aux lecteurs d'écran -->
+            <li><a href="https://www.instagram.com/lescoiffuresdeceline/" target="_blank" rel="noopener" aria-label="Instagram des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/Coiffeurlannion/" target="_blank" rel="noopener" aria-label="Facebook des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a></li>
+          </ul>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ===== ACCUEIL (héros) : le seul h1 de la page ===== -->
+    <section class="heros">
+      <div class="conteneur heros__grille">
+        <div>
+          <p class="surtitre">Salon de coiffure mixte · Lannion</p>
+          <h1>Les Coiffures de Céline</h1>
+          <p class="accroche">Femmes, hommes et enfants, avec ou sans rendez-vous, au 11 quai d'Aiguillon.</p>
+          <!-- Les 2 actions principales : réserver et appeler -->
+          <div class="boutons">
+            <!-- Lien de réservation : actuellement la page Kalendes du salon.
+                 Si le salon passe sur Planity, il suffit de changer l'adresse ici et plus bas. -->
+            <a class="bouton bouton--plein" href="https://www.kalendes.com/site/lescoiffuresdeceline/welcome" target="_blank" rel="noopener">Prendre rendez-vous en ligne</a>
+            <a class="bouton bouton--contour" href="tel:+33296372019">Appeler le 02 96 37 20 19</a>
+          </div>
+        </div>
+        <!-- Emplacement photo : sera remplacé par une vraie photo du salon.
+             Le cadre .heros__visuel ajoute une forme colorée décalée derrière. -->
+        <div class="heros__visuel">
+          <div class="photo-a-venir photo-a-venir--grande" role="img" aria-label="Emplacement pour une photo du salon">
+            Photo du salon<br><small>à fournir par le salon</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BIENVENUE =====
+         Texte reformulé à partir du message d'accueil de son site Kalendes : À FAIRE VALIDER par le salon. -->
+    <section class="section section--teintee">
+      <div class="conteneur bienvenue">
+        <h2>Bienvenue au salon</h2>
+        <p>Que vous soyez une femme, un homme ou un enfant, Céline, Jessica et Marie
+           sont ravies de vous accueillir dans leur salon du quai d'Aiguillon, à Lannion.</p>
+        <p class="signature">L'équipe des Coiffures de Céline</p>
+      </div>
+    </section>
+
+    <!-- ===== PRESTATIONS ===== -->
+    <section id="prestations" class="section">
+      <div class="conteneur">
+        <h2>Nos prestations</h2>
+        <p class="intro">[À COMPLÉTER : liste exacte des prestations et tarifs fournie par le salon]</p>
+        <!-- Chaque carte = une famille de prestations -->
+        <div class="cartes">
+          <article class="carte">
+            <h3>Femme</h3>
+            <p>Coupe, brushing, [À COMPLÉTER]</p>
+            <p class="prix">Tarifs : [À COMPLÉTER]</p>
+          </article>
+          <article class="carte">
+            <h3>Homme</h3>
+            <p>Coupe, [À COMPLÉTER]</p>
+            <p class="prix">Tarifs : [À COMPLÉTER]</p>
+          </article>
+          <article class="carte">
+            <h3>Enfant</h3>
+            <p>[À COMPLÉTER]</p>
+            <p class="prix">Tarifs : [À COMPLÉTER]</p>
+          </article>
+          <article class="carte">
+            <h3>Couleur &amp; mèches</h3>
+            <p>Mèches, coloration, [À COMPLÉTER]</p>
+            <p class="prix">Tarifs : [À COMPLÉTER]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ÉQUIPE ===== -->
+    <section id="equipe" class="section section--teintee">
+      <div class="conteneur">
+        <h2>L'équipe</h2>
+        <div class="equipe">
+          <figure class="membre">
+            <div class="photo-a-venir photo-a-venir--ronde" role="img" aria-label="Emplacement pour la photo de Céline">Photo</div>
+            <figcaption><strong>Céline</strong><br>[À COMPLÉTER : une phrase de présentation]</figcaption>
+          </figure>
+          <figure class="membre">
+            <div class="photo-a-venir photo-a-venir--ronde" role="img" aria-label="Emplacement pour la photo de Jessica">Photo</div>
+            <figcaption><strong>Jessica</strong><br>[À COMPLÉTER : une phrase de présentation]</figcaption>
+          </figure>
+          <figure class="membre">
+            <div class="photo-a-venir photo-a-venir--ronde" role="img" aria-label="Emplacement pour la photo de Marie">Photo</div>
+            <figcaption><strong>Marie</strong><br>[À COMPLÉTER : une phrase de présentation]</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RÉALISATIONS ===== -->
+    <section class="section">
+      <div class="conteneur">
+        <h2>Nos réalisations</h2>
+        <div class="galerie">
+          <!-- Photos reprises du site Kalendes du salon (en attendant les originales en meilleure qualité).
+               width/height évitent que la page « saute » au chargement ; loading="lazy" charge l'image
+               seulement quand on s'en approche (page plus rapide). -->
+          <img class="photo-realisation" src="images/realisation-avant-apres.webp" width="676" height="384" loading="lazy"
+               alt="Avant / après : cheveux bruns transformés en balayage blond caramel ondulé">
+          <img class="photo-realisation" src="images/realisation-ombre-blond.webp" width="700" height="700" loading="lazy"
+               alt="Ombré hair blond réalisé au salon, vu de dos sur deux clientes">
+          <div class="photo-a-venir" role="img" aria-label="Emplacement pour une photo de réalisation">Réalisation 3<br><small>à fournir par le salon</small></div>
+        </div>
+        <p class="lien-suite"><a href="https://www.instagram.com/lescoiffuresdeceline/" target="_blank" rel="noopener">Voir plus de réalisations sur Instagram</a></p>
+      </div>
+    </section>
+
+    <!-- ===== HORAIRES, ADRESSE, CONTACT ===== -->
+    <section id="infos" class="section section--foncee">
+      <div class="conteneur infos">
+        <div>
+          <h2>Horaires</h2>
+          <!-- Tableau des horaires : texte réel, lisible par Google -->
+          <table class="horaires">
+            <caption class="visuellement-cache">Horaires d'ouverture du salon</caption>
+            <tbody>
+              <tr><th scope="row">Lundi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Mardi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Mercredi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Jeudi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Vendredi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Samedi</th><td>[À COMPLÉTER]</td></tr>
+              <tr><th scope="row">Dimanche</th><td>[À COMPLÉTER]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Nous trouver</h2>
+          <address>
+            Les Coiffures de Céline<br>
+            11 quai d'Aiguillon<br>
+            22300 Lannion<br>
+            Tél. : <a href="tel:+33296372019">02 96 37 20 19</a>
+          </address>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Les+Coiffures+de+C%C3%A9line+11+quai+d%27Aiguillon+22300+Lannion" target="_blank" rel="noopener">Itinéraire avec Google Maps</a></p>
+          <p class="suivez-nous">Suivez-nous</p>
+          <ul class="reseaux">
+            <!-- Icônes cliquables : aria-label donne le nom du lien aux lecteurs d'écran -->
+            <li><a href="https://www.instagram.com/lescoiffuresdeceline/" target="_blank" rel="noopener" aria-label="Instagram des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/Coiffeurlannion/" target="_blank" rel="noopener" aria-label="Facebook des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a></li>
+          </ul>
+          <a class="bouton bouton--clair" href="https://www.kalendes.com/site/lescoiffuresdeceline/welcome" target="_blank" rel="noopener">Prendre rendez-vous en ligne</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 Les Coiffures de Céline · <a href="mentions-legales.html">Mentions légales</a></p>
+    </div>
+  </footer>
+
+  <!-- ===== SÉLECTEUR DE PALETTE (MAQUETTE UNIQUEMENT) =====
+       Sert seulement à montrer les couleurs à la cliente.
+       À SUPPRIMER (ce bloc + le fichier palettes.js) à la mise en ligne. -->
+  <div class="selecteur" role="group" aria-label="Choisir une palette de couleurs (maquette)">
+    <p class="selecteur__titre">Maquette : choisissez une palette</p>
+    <div class="selecteur__boutons">
+      <button type="button" data-choix="rose" aria-pressed="true"><span class="pastille pastille--rose"></span>1. Rose poudré</button>
+      <button type="button" data-choix="sauge" aria-pressed="false"><span class="pastille pastille--sauge"></span>2. Sauge</button>
+      <button type="button" data-choix="noir" aria-pressed="false"><span class="pastille pastille--noir"></span>3. Brun &amp; or</button>
+      <button type="button" data-choix="marine" aria-pressed="false"><span class="pastille pastille--marine"></span>4. Bleu marine</button>
+    </div>
+  </div>
+  <script src="palettes.js"></script>
+</body>
+</html>

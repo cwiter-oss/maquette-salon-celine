@@ -1,0 +1,633 @@
+/* =========================================================
+   style.css – Les Coiffures de Céline (MAQUETTE)
+   Ambiance chaleureuse : fonds crème, formes arrondies,
+   ombres douces. Méthode « mobile d'abord » : les styles de
+   base visent le téléphone, puis les @media élargissent.
+   ========================================================= */
+
+/* ---------- 1. Les 4 palettes de couleurs ----------
+   Chaque palette remplit les mêmes variables. La page utilise
+   seulement les variables : changer de palette = tout change.
+   Quand la cliente aura choisi, on gardera UNE seule palette dans :root.
+   Tous les couples texte/fond ont un contraste d'au moins 4,5:1 (norme WCAG AA). */
+
+/* Palette 1 : Rose poudré (douce, crème pêche, vieux rose) */
+:root,
+[data-palette="rose"] {
+  --fond: #fdf6f0;             /* fond principal, crème chaud */
+  --fond-teinte: #f7e3dc;      /* sections alternées, cadres photo */
+  --deco: #e0a99b;             /* traits, bordures, formes décoratives */
+  --accent: #8b4553;           /* boutons et liens */
+  --encre: #3a2a2a;            /* texte principal */
+  --fonce: #4a2e33;            /* section horaires et pied de page */
+  --sur-fonce: #fdf1ec;        /* texte sur fond foncé */
+  --accent-sur-fonce: #f5c6b8; /* liens et icônes sur fond foncé */
+}
+
+/* Palette 2 : Sauge (vert doux sur crème, touches dorées) */
+[data-palette="sauge"] {
+  --fond: #faf6ee;
+  --fond-teinte: #e9ecdc;
+  --deco: #c4a77d;
+  --accent: #4d6545;
+  --encre: #2c2a22;
+  --fonce: #3a4433;
+  --sur-fonce: #f8f3e8;
+  --accent-sur-fonce: #e6d3a8;
+}
+
+/* Palette 3 : Brun & or (élégante mais chaude, chocolat et doré) */
+[data-palette="noir"] {
+  --fond: #fbf5ec;
+  --fond-teinte: #f1e4cf;
+  --deco: #c19a55;
+  --accent: #2b211b;
+  --encre: #2b211b;
+  --fonce: #241b16;
+  --sur-fonce: #f6ead3;
+  --accent-sur-fonce: #e0bd78;
+}
+
+/* Palette 4 : Bleu marine (rappel du quai, sur fond sable chaud) */
+[data-palette="marine"] {
+  --fond: #fbf6ee;
+  --fond-teinte: #f1e6d6;
+  --deco: #c9a26b;
+  --accent: #24405f;
+  --encre: #22283a;
+  --fonce: #1e3350;
+  --sur-fonce: #f8f1e4;
+  --accent-sur-fonce: #ecd29d;
+}
+
+/* Polices déjà installées sur tous les appareils : rien à télécharger,
+   donc page rapide et aucune donnée envoyée à Google Fonts (RGPD). */
+:root {
+  --police-titre: Georgia, "Times New Roman", serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --arrondi: 18px;                                /* coins bien arrondis = plus doux */
+  --ombre: 0 8px 24px rgb(80 40 30 / .10);        /* ombre douce, légèrement chaude */
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* la largeur inclut les marges intérieures */
+}
+
+html {
+  scroll-behavior: smooth; /* défilement doux quand on clique dans le menu */
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--encre);
+  background: var(--fond);
+  transition: background-color .3s, color .3s; /* changement de palette en douceur */
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 0 0 .6em;
+}
+
+h2 {
+  font-size: 1.9rem;
+}
+
+/* Petit trait arrondi sous les titres de section */
+h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-top: .5rem;
+  border-radius: 4px;
+  background: var(--deco);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Contour visible au clavier (accessibilité) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--deco);
+  outline-offset: 3px;
+}
+
+/* Bloc centré avec une largeur maximale */
+.conteneur {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Lien « Aller au contenu » : caché sauf au clavier */
+.lien-evitement {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: .5rem 1rem;
+  z-index: 100;
+}
+
+.lien-evitement:focus {
+  left: 1rem;
+}
+
+/* ---------- 3. En-tête ---------- */
+.entete {
+  background: var(--fond);
+}
+
+.entete__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .9rem 0;
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.45rem;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  color: var(--encre);
+  text-decoration: none;
+  padding: .3rem 0;
+  display: inline-block;
+}
+
+.menu a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- 4. Icônes réseaux sociaux ---------- */
+.reseaux {
+  display: flex;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chaque icône est un vrai lien, assez grand pour le doigt (44 px) */
+.reseaux a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fond-teinte);
+  color: var(--accent);
+  transition: transform .15s, background-color .15s;
+}
+
+.reseaux a:hover {
+  transform: translateY(-2px);
+  background: var(--deco);
+}
+
+.reseaux svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor; /* l'icône prend la couleur du lien */
+}
+
+/* Version sur fond foncé (section horaires) */
+.section--foncee .reseaux a {
+  background: rgb(255 255 255 / .1);
+  color: var(--accent-sur-fonce);
+}
+
+.section--foncee .reseaux a:hover {
+  background: rgb(255 255 255 / .2);
+}
+
+/* ---------- 5. Boutons ---------- */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1.6rem;
+}
+
+.bouton {
+  display: inline-block;
+  padding: .9rem 1.5rem;
+  border-radius: 999px; /* forme de pilule */
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid var(--accent);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre);
+}
+
+.bouton--plein {
+  background: var(--accent);
+  color: #fff;
+}
+
+.bouton--contour {
+  background: var(--fond);
+  color: var(--accent);
+}
+
+.bouton--clair {
+  background: var(--sur-fonce);
+  color: var(--fonce);
+  border-color: var(--sur-fonce);
+  margin-top: 1rem;
+}
+
+/* ---------- 6. Héros (haut de page) ---------- */
+/* Fond en dégradé doux, comme une lumière chaude */
+.heros {
+  padding: 2.5rem 0 3.5rem;
+  background:
+    radial-gradient(circle at 85% 20%, var(--fond-teinte) 0, transparent 55%),
+    radial-gradient(circle at 0% 100%, var(--fond-teinte) 0, transparent 45%);
+}
+
+.heros__grille {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.surtitre {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .85rem;
+  color: var(--accent);
+  margin: 0 0 .5rem;
+}
+
+.heros h1 {
+  font-size: clamp(2.3rem, 7vw, 3.8rem);
+}
+
+.accroche {
+  font-size: 1.15rem;
+  max-width: 32rem;
+}
+
+/* Cadre photo avec une forme décorative décalée derrière */
+.heros__visuel {
+  position: relative;
+  margin: 0 .8rem .8rem 0;
+}
+
+.heros__visuel::before {
+  content: "";
+  position: absolute;
+  inset: .8rem -.8rem -.8rem .8rem; /* décalé vers le bas et la droite */
+  border-radius: 40px 120px 40px 40px;
+  background: var(--deco);
+  opacity: .45;
+}
+
+.heros__visuel > .photo-a-venir,
+.heros__visuel > img {
+  position: relative; /* passe devant la forme décorative */
+  border-radius: 40px 120px 40px 40px;
+}
+
+/* Emplacements photos (en attendant les vraies photos du salon) */
+.photo-a-venir {
+  display: flex;            /* centre le texte au milieu du cadre */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  aspect-ratio: 4 / 3;
+  background: var(--fond-teinte);
+  border: 2px dashed var(--deco);
+  border-radius: var(--arrondi);
+  color: var(--encre);
+  font-family: var(--police-titre);
+}
+
+.photo-a-venir--grande {
+  font-size: 1.3rem;
+}
+
+.photo-a-venir--ronde {
+  width: 9rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: auto;
+}
+
+/* ---------- 7. Sections ---------- */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section--teintee {
+  background: var(--fond-teinte);
+}
+
+.section--teintee .photo-a-venir {
+  background: var(--fond);
+}
+
+.intro {
+  max-width: 40rem;
+}
+
+/* Bloc « Bienvenue » : texte centré et citation */
+.bienvenue {
+  text-align: center;
+  max-width: 44rem;
+}
+
+.bienvenue h2::after {
+  margin-inline: auto; /* centre le petit trait */
+}
+
+.bienvenue p {
+  font-size: 1.15rem;
+}
+
+.signature {
+  font-family: var(--police-titre);
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Cartes des prestations : 1 colonne sur téléphone */
+.cartes {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.carte {
+  background: var(--fond);
+  border-radius: var(--arrondi);
+  padding: 1.5rem;
+  box-shadow: var(--ombre);
+  border-bottom: 4px solid var(--deco);
+}
+
+.carte p {
+  margin: 0 0 .4rem;
+}
+
+.prix {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Équipe */
+.equipe {
+  display: grid;
+  gap: 2rem;
+}
+
+.membre {
+  margin: 0;
+  text-align: center;
+}
+
+.membre figcaption {
+  margin-top: .8rem;
+}
+
+/* Galerie des réalisations */
+.galerie {
+  display: grid;
+  gap: 1.2rem;
+}
+
+/* Photos de réalisations : même format que les cadres, recadrées proprement */
+.photo-realisation {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover; /* remplit le cadre sans déformer la photo */
+  border-radius: var(--arrondi);
+  box-shadow: var(--ombre);
+}
+
+.lien-suite {
+  margin-top: 1.4rem;
+}
+
+/* Section foncée : horaires et adresse, avec le haut arrondi */
+.section--foncee {
+  background: var(--fonce);
+  color: var(--sur-fonce);
+  border-radius: 36px 36px 0 0;
+}
+
+.section--foncee a:not(.bouton) {
+  color: var(--accent-sur-fonce);
+}
+
+.infos {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.horaires {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.horaires th,
+.horaires td {
+  text-align: left;
+  padding: .45rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / .15);
+}
+
+.horaires th {
+  font-weight: 600;
+  width: 40%;
+}
+
+address {
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+
+.suivez-nous {
+  margin: 1.5rem 0 .6rem;
+  font-weight: 600;
+}
+
+/* Pied de page */
+.pied {
+  background: var(--fonce);
+  color: var(--sur-fonce);
+  border-top: 1px solid rgb(255 255 255 / .15);
+  padding: 1.2rem 0 8rem; /* 8rem en bas : place pour le sélecteur de palette (maquette) */
+  font-size: .95rem;
+}
+
+.pied a {
+  color: var(--accent-sur-fonce);
+}
+
+/* Page mentions légales */
+.page-texte {
+  padding: 2.5rem 0;
+  max-width: 46rem;
+}
+
+/* ---------- 8. Sélecteur de palette (MAQUETTE UNIQUEMENT, à supprimer) ---------- */
+.selecteur {
+  position: fixed;
+  left: 50%;
+  bottom: .8rem;
+  transform: translateX(-50%);
+  width: min(100% - 1rem, 40rem);
+  background: #fff;
+  color: #222;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / .25);
+  padding: .6rem .8rem;
+  z-index: 50;
+}
+
+.selecteur__titre {
+  margin: 0 0 .4rem;
+  font-size: .85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.selecteur__boutons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .4rem;
+}
+
+.selecteur button {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font: inherit;
+  font-size: .85rem;
+  padding: .45rem .5rem;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+}
+
+.selecteur button[aria-pressed="true"] {
+  border-color: #222;
+  font-weight: 700;
+}
+
+/* Petites pastilles de couleur dans les boutons du sélecteur */
+.pastille {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pastille--rose { background: linear-gradient(135deg, #f7e3dc 50%, #8b4553 50%); }
+.pastille--sauge { background: linear-gradient(135deg, #c4a77d 50%, #4d6545 50%); }
+.pastille--noir { background: linear-gradient(135deg, #c19a55 50%, #2b211b 50%); }
+.pastille--marine { background: linear-gradient(135deg, #c9a26b 50%, #24405f 50%); }
+
+/* ---------- 9. Tablette (à partir de 640 px) ---------- */
+@media (min-width: 640px) {
+  .cartes,
+  .galerie {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .equipe {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .infos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .selecteur__boutons {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- 10. Ordinateur (à partir de 960 px) ---------- */
+@media (min-width: 960px) {
+  .heros {
+    padding: 4rem 0 5rem;
+  }
+
+  .heros__grille {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+  }
+
+  .cartes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .galerie {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Respecte le réglage « réduire les animations » du téléphone */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

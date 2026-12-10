@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales – Les Coiffures de Céline, Lannion</title>
+  <meta name="description" content="Mentions légales du site du salon Les Coiffures de Céline à Lannion.">
+  <!-- MAQUETTE : à retirer à la mise en ligne -->
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <!-- Reprend la palette choisie sur l'accueil (maquette uniquement) -->
+  <script>
+    var p = sessionStorage.getItem('palette');
+    if (p) document.documentElement.dataset.palette = p;
+  </script>
+</head>
+<body>
+  <!-- Lien caché qui apparaît au clavier : permet de sauter le menu (accessibilité) -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages : une modif ici = à refaire sur les 4 pages) ===== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="index.html">Les Coiffures <span>de Céline</span></a>
+      <nav class="entete__nav" aria-label="Menu principal">
+        <ul class="menu">
+          <!-- aria-current="page" indique la page où l'on se trouve (soulignée dans le menu) -->
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="prestations.html">Prestations</a></li>
+          <li><a href="le-salon.html">Le salon</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Bouton « Réserver » toujours visible en haut : ouvre la réservation Kalendes -->
+      <a class="bouton-entete" href="https://www.kalendes.com/site/lescoiffuresdeceline/booking" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 9h14v11H5zm6 2v3H8v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+        Réserver
+      </a>
+      <ul class="reseaux reseaux--entete">
+        <!-- Icônes cliquables : aria-label donne le nom du lien aux lecteurs d'écran -->
+        <li><a href="https://www.instagram.com/lescoiffuresdeceline/" target="_blank" rel="noopener" aria-label="Instagram des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/Coiffeurlannion/" target="_blank" rel="noopener" aria-label="Facebook des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur page-texte">
+    <h1>Mentions légales</h1>
+
+    <!-- L'éditeur, c'est le salon (et pas Tom) -->
+    <h2>Éditeur du site</h2>
+    <p>
+      [À VALIDER] ENLI, enseigne « Les Coiffures de Céline »<br>
+      Forme juridique et capital : [À COMPLÉTER]<br>
+      Siège : 11 quai d'Aiguillon, 22300 Lannion<br>
+      SIRET : [À VALIDER] 853 896 405 00018<br>
+      Téléphone : 02 96 37 20 19<br>
+      E-mail : [À COMPLÉTER]<br>
+      Directrice ou directeur de la publication : [À COMPLÉTER]
+    </p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Cloudflare, Inc.<br>
+      101 Townsend Street, San Francisco, CA 94107, États-Unis<br>
+      Site : <a href="https://www.cloudflare.com" target="_blank" rel="noopener">www.cloudflare.com</a>
+    </p>
+
+    <h2>Conception et réalisation</h2>
+    <p>Site réalisé par Tom [À COMPLÉTER : nom de famille] (contact.tomgomes@gmail.com),
+       avec l'aide d'un outil d'intelligence artificielle pour la rédaction du code.</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes et photos de ce site appartiennent au salon Les Coiffures de Céline.
+       Toute reproduction sans autorisation est interdite.</p>
+
+    <h2>Données personnelles</h2>
+    <p>Ce site ne contient pas de formulaire et ne collecte aucune donnée personnelle.
+       La prise de rendez-vous en ligne se fait sur un site externe, qui a sa propre
+       politique de confidentialité.</p>
+
+    <h2>Cookies</h2>
+    <p>Ce site ne dépose aucun cookie ni traceur publicitaire ou de mesure d'audience.</p>
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="pied">
+    <div class="conteneur pied__grille">
+      <div>
+        <p class="pied__nom">Les Coiffures de Céline</p>
+        <p>11 quai d'Aiguillon, 22300 Lannion<br>
+           Tél. : <a href="tel:+33296372019">02 96 37 20 19</a></p>
+      </div>
+      <div>
+        <p><a href="contact.html">Horaires et accès</a><br>
+           <a href="mentions-legales.html">Mentions légales</a></p>
+      </div>
+      <ul class="reseaux">
+        <li><a href="https://www.instagram.com/lescoiffuresdeceline/" target="_blank" rel="noopener" aria-label="Instagram des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a></li>
+            <li><a href="https://www.facebook.com/Coiffeurlannion/" target="_blank" rel="noopener" aria-label="Facebook des Coiffures de Céline (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
